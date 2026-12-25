@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vivek Kruti 3D wedding</title>
-<meta name="claude:search" content="A 3D animated wedding invitation website in Gujarati with a golden mandap turning in a dark maroon night, floating diyas and falling marigold petals. A cinematic photo album dissolves between the couple's photos in random order with a slow zoom over a glowing blurred backdrop, and tapping a photo opens it full screen. As you scroll, a stylized bride and groom perform the rituals one by one: garland exchange, hand joining, four pheras around the fire and blessings. Guests scroll through the couple's names, a live countdown, the ceremony schedule, venues and family hosts, and can reply on WhatsApp. It opens with carved temple doors, a toran and kalash that swing open with a temple bell and a soft piano and strings Canon in D. Also called a digital kankotri, shubh vivah e-invite or wedding microsite.">
+<meta name="claude:search" content="A 3D animated wedding invitation website in Gujarati with a golden mandap turning in a dark maroon night, floating diyas and falling marigold petals. A cinematic photo album dissolves between the couple's photos in random order with a slow zoom over a glowing blurred backdrop, and tapping a photo opens it full screen. As you scroll, a stylized bride and groom perform the rituals one by one: garland exchange, hand joining, four pheras around the fire and blessings. Guests scroll through the couple's names, a live countdown, the ceremony schedule, venues and family hosts, and can reply on WhatsApp. It opens with a golden light, a petal burst and carved temple doors, then flies in from the night sky to the mandap and flies back out at the end,, a toran and kalash that swing open with a temple bell and a soft piano and strings Canon in D. Also called a digital kankotri, shubh vivah e-invite or wedding microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rasa:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -78,12 +78,36 @@ section{min-height:100svh;display:grid;place-items:center;padding:72px 16px}
 #gate .diya span::after{content:'';position:absolute;left:50%;bottom:12px;width:10px;height:18px;margin-left:-5px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(#fff7c2,#ffb347 60%,transparent 70%);box-shadow:0 0 18px 6px rgba(255,180,70,.6);animation:fl 1.2s ease-in-out infinite alternate}
 @keyframes fl{to{transform:scale(1.15,1.25) translateY(-1px)}}
 body.locked{overflow:hidden}
+#hero.arrive>div{animation:arrive 3.2s cubic-bezier(.3,.6,.2,1) 2.2s both}
+@keyframes arrive{0%{opacity:0;transform:scale(.25);filter:blur(12px)}50%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#hero.arrive>div{animation:none}}
+
+/* richer 3D opening / closing */
+#gate,#gate2{perspective-origin:50% 45%}
+#gate .door::after,#gate2 .door::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--sh,0);transition:opacity 2.2s .35s}
+#gate .l::after,#gate2 .l::after{background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.7))}
+#gate .r::after,#gate2 .r::after{background:linear-gradient(270deg,rgba(0,0,0,.05),rgba(0,0,0,.7))}
+#gate.open .door::after{opacity:1}
+#gate .door{transition:transform 2.3s cubic-bezier(.6,.02,.25,1) .35s}
+#gate .seam,#gate2 .seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;z-index:3;pointer-events:none;background:linear-gradient(transparent,#fff6d0 20%,#ffe08a 50%,#fff6d0 80%,transparent);box-shadow:0 0 30px 12px rgba(255,214,120,.65);opacity:0}
+#gate.open .seam{animation:seam 1.9s ease-out .2s forwards}
+@keyframes seam{0%{opacity:0;transform:scaleX(1)}20%{opacity:1}55%{opacity:.85;transform:scaleX(60);filter:blur(6px)}100%{opacity:0;transform:scaleX(160);filter:blur(14px)}}
+#gate .seal{transition:transform .9s cubic-bezier(.5,0,.75,0),opacity .7s .25s;transform-origin:50% 100%}
+#gate.open .mid{opacity:1!important}
+#gate.open .seal{transform:perspective(900px) rotateX(62deg) translateY(-40px) scale(.78);opacity:0}
+#gate .burst,#gate2 .burst{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;perspective:600px}
+.burst i{position:absolute;left:0;top:0;width:12px;height:8px;border-radius:60% 40% 60% 40%;background:var(--c);opacity:0;animation:pet var(--d) cubic-bezier(.15,.6,.3,1) var(--w) forwards}
+@keyframes pet{0%{opacity:1;transform:translate3d(0,0,0) rotate3d(1,1,0,0deg) scale(.6)}80%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),var(--y),var(--z)) rotate3d(1,.6,.2,var(--r)) scale(1.4)}}
+#gate2 .seal{transform-origin:50% 50%;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){#gate .seam,#gate2 .seam,.burst{display:none}}
+
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
   <symbol id="swk" viewBox="0 0 100 100"><g fill="none" stroke="#e3c06a" stroke-width="8" stroke-linecap="square"><path d="M50 15v70M15 50h70M50 15h30M85 50v30M50 85H20M15 50V20"/></g><g fill="#e3c06a"><circle cx="32" cy="32" r="5"/><circle cx="68" cy="32" r="5"/><circle cx="32" cy="68" r="5"/><circle cx="68" cy="68" r="5"/></g></symbol>
   <symbol id="om" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#e3c06a" stroke-width="4"/><text x="50" y="68" text-anchor="middle" font-size="52" fill="#e3c06a" font-family="serif">ॐ</text></symbol>
  </defs></svg>
-<div id="gate" role="dialog" aria-label="આમંત્રણ">
+<div id="gate" role="dialog" aria-label="આમંત્રણ"><script>window.__gateShown=1</script>
+ <i class="seam"></i><div class="burst"></div>
  <div class="door l"><div class="pn"><svg><use href="#swk"/></svg></div><div class="pn"><svg><use href="#om"/></svg></div><div class="pn"><svg><use href="#swk"/></svg></div><span class="kn"></span></div>
  <div class="door r"><div class="pn"><svg><use href="#swk"/></svg></div><div class="pn"><svg><use href="#om"/></svg></div><div class="pn"><svg><use href="#swk"/></svg></div><span class="kn"></span></div>
  <svg id="toran" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
@@ -534,6 +558,7 @@ html[lang=en] .sje{display:none}
 <section id="closing" aria-label="સમાપન">
  <div class="stk">
 <div id="gate2" aria-hidden="false"><div class="shade"></div>
+ <i class="seam"></i><div class="burst"></div>
  <div class="door l"><div class="pn"><svg><use href="#swk"/></svg></div><div class="pn"><svg><use href="#om"/></svg></div><div class="pn"><svg><use href="#swk"/></svg></div><span class="kn"></span></div>
  <div class="door r"><div class="pn"><svg><use href="#swk"/></svg></div><div class="pn"><svg><use href="#om"/></svg></div><div class="pn"><svg><use href="#swk"/></svg></div><span class="kn"></span></div>
  <svg class="toran2" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
@@ -664,6 +689,14 @@ document.getElementById('lbx').addEventListener('click',closeLb);document.getEle
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
 place();restart();
+
+// petal burst used by the opening and closing doors
+const petals=(box,n,fall)=>{if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;box.innerHTML='';const C=['#ff9a1f','#ffc233','#e8394f','#ff6f3c','#fff0c0'];
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=(fall?.3:.45+Math.random()*.55)*Math.max(innerWidth,innerHeight);const e=document.createElement('i');
+  e.style.setProperty('--c',C[i%5]);e.style.setProperty('--x',(fall?(Math.random()-.5)*innerWidth:Math.cos(a)*d)+'px');e.style.setProperty('--y',(fall?innerHeight*(.4+Math.random()*.5):Math.sin(a)*d)+'px');
+  e.style.setProperty('--z',(fall?0:200+Math.random()*300)+'px');e.style.setProperty('--r',(360+Math.random()*720)+'deg');e.style.setProperty('--d',(1.6+Math.random()*1.2)+'s');e.style.setProperty('--w',(fall?Math.random()*1.2:.5+Math.random()*.4)+'s');
+  if(fall){e.style.left=((Math.random()-.5)*innerWidth)+'px';e.style.top=(-innerHeight*.55)+'px'}box.appendChild(e)}};
+window.__petals=petals;
 // opening gate: toran leaves, bell, doors
 {const tl=document.getElementById('tl');let s='';
  for(let i=0;i<20;i++){const x=10+i*20;s+=`<path d="M${x} 16q-7 22 0 40q7-18 0-40z" fill="${i%2?'#3f8a3a':'#2f6f2c'}"/>`}
@@ -678,17 +711,20 @@ place();restart();
  const play=()=>{bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{fade(.55,2500);mus.classList.add('on');mus.setAttribute('aria-pressed','true');mus.setAttribute('aria-label','સંગીત બંધ કરો')}).catch(()=>{})};
  mus.addEventListener('click',()=>{if(bgm.paused)play();else{bgm.pause();mus.classList.remove('on');mus.setAttribute('aria-pressed','false');mus.setAttribute('aria-label','સંગીત ચાલુ કરો')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!bgm.paused){bgm.pause();bgm.dataset.r='1'}else if(!document.hidden&&bgm.dataset.r){bgm.dataset.r='';bgm.play().catch(()=>{})}});
- document.getElementById('openG').addEventListener('click',()=>{bell();mus.style.display='block';setTimeout(play,900);gate.classList.add('open','gone');document.body.classList.remove('locked');scrollTo(0,0);
+ document.getElementById('openG').addEventListener('click',()=>{bell();mus.style.display='block';setTimeout(play,900);window.__introStart=performance.now()+1100;document.getElementById('hero').classList.add('arrive');petals(gate.querySelector('.burst'),46,0);gate.classList.add('open','gone');document.body.classList.remove('locked');scrollTo(0,0);
   setTimeout(()=>{gate.style.display='none'},3000)});
 }
 
 // closing page: the doors swing shut over the mandap as guests reach the end
 {const sec=document.getElementById('closing'),g2=document.getElementById('gate2'),dl=g2.querySelector('.door.l'),dr=g2.querySelector('.door.r'),sh=g2.querySelector('.shade'),md=g2.querySelector('.mid'),deco=g2.querySelectorAll('.toran2,.kal,.diya');
- const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};let rang=false;
+ const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};let rang=false;let fell=false;const seal2=g2.querySelector('.seal'),seam2=g2.querySelector('.seam'),burst2=g2.querySelector('.burst');
  const upd=()=>{const r=sec.getBoundingClientRect(),H=innerHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));
   const c=ss(0,.55,p+(r.top<H?.0:0))*(r.top<H*.9?1:0);const cl=ss(.02,.55,p);
   dl.style.transform=`rotateY(${-108*(1-cl)}deg)`;dr.style.transform=`rotateY(${108*(1-cl)}deg)`;
-  sh.style.opacity=ss(.35,.6,p);deco.forEach(e=>e.style.opacity=ss(.15,.5,p));md.style.opacity=ss(.55,.8,p);md.style.pointerEvents=p>.6?'auto':'none';
+  sh.style.opacity=ss(.35,.6,p);deco.forEach(e=>e.style.opacity=ss(.15,.5,p));const sk=ss(.55,.85,p);md.style.opacity=ss(.55,.8,p);md.style.pointerEvents=p>.6?'auto':'none';
+  seal2.style.transform=`perspective(900px) rotateY(${(1-sk)*85}deg) scale(${.8+.2*sk})`;window.__closeP=ss(0,.5,p);g2.style.transform=`scale(${1.18-.18*cl})`;dl.style.setProperty('--sh',(1-cl).toFixed(3));dr.style.setProperty('--sh',(1-cl).toFixed(3));
+  seam2.style.opacity=(ss(.42,.52,p)-ss(.56,.72,p)).toFixed(3);seam2.style.transform=`scaleX(${1+ss(.5,.7,p)*40})`;
+  if(p>.6&&!fell){fell=true;window.__petals&&window.__petals(burst2,40,1)}if(p<.3)fell=false;
   if(p>.55&&!rang){rang=true;try{const A=new (window.AudioContext||window.webkitAudioContext)(),n=A.currentTime;for(const [f,gn,dd] of [[523,.22,2.4],[1047,.1,2]]){const o=A.createOscillator(),v=A.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(gn,n+.01);v.gain.exponentialRampToValueAtTime(.0001,n+dd);o.connect(v).connect(A.destination);o.start(n);o.stop(n+dd)}}catch(e){}}
   if(p<.3)rang=false};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
@@ -1030,7 +1066,13 @@ const frame=(dt,t)=>{
  v1.set(Math.cos(ang)*rad,hy-my*.6,Math.sin(ang)*rad);v2.set(0,2.9-sc*.8,0);
  const ph=ss(.58,.64,rp)-ss(.78,.84,rp),rz=ss(.2,.26,rp)-ss(.56,.6,rp);
  v3.set(Math.sin(t*.25)*.35+mx*.4,L(1.75,3.9,ph)-.1*rz,L(3.9,4.7,ph)-.7*rz);
- if(C.aspect<1){v3.z+=1.6;v3.y+=.15}const side=(innerHeight<520&&C.aspect>1.3)?.85:0;v3.x+=side;C.position.lerpVectors(v1,v3,wS);
+ if(C.aspect<1){v3.z+=1.6;v3.y+=.15}const side=(innerHeight<520&&C.aspect>1.3)?.85:0;v3.x+=side;{const st=window.__introStart;const it=st?Math.min(1,Math.max(0,(performance.now()-st)/4300)):(window.__gateShown?0:1);
+  const cp=window.__closeP||0,cz=cp<=0?0:(cp<.5?4*cp*cp*cp:1-Math.pow(-2*cp+2,3)/2);
+  if(cz>0&&it>=1){const f=cz,a0=ang-f*1.8;v1.set(Math.cos(a0)*(rad+f*62),v1.y+f*24,Math.sin(a0)*(rad+f*62));C.fov=(C.aspect<1?62:48)+f*26;C.updateProjectionMatrix();window.__flyOn=1}
+  else if(it<1){const e=it<.5?4*it*it*it:1-Math.pow(-2*it+2,3)/2,f=1-e;const a0=ang+f*1.8;
+   v1.set(Math.cos(a0)*(rad+f*62),v1.y+f*24,Math.sin(a0)*(rad+f*62));C.fov=(C.aspect<1?62:48)+f*26;C.updateProjectionMatrix();window.__flyOn=1}
+  else if(window.__flyOn){window.__flyOn=0;C.fov=C.aspect<1?62:48;C.updateProjectionMatrix()}}
+ C.position.lerpVectors(v1,v3,wS);
  const lk=new T.Vector3(side,L(L(1.15,1.2,rz),.4,ph),L(.6,0,ph));v2.lerp(lk,wS);C.lookAt(v2);
  rituals(rp,t,dt,wS);
  mAng+=dt*.06*(1-wS);mAng+=(Math.round(mAng/(Math.PI/2))*(Math.PI/2)-mAng)*Math.min(1,(dt||1)*2)*wS;M.rotation.y=mAng;
