@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vivek Kruti 3D wedding</title>
-<meta name="claude:search" content="A 3D animated wedding invitation website in Gujarati with a golden mandap turning in a dark maroon night, floating diyas and falling marigold petals. A cinematic photo album dissolves between the couple's photos in random order with a slow zoom over a glowing blurred backdrop, and tapping a photo opens it full screen. As you scroll, a stylized bride and groom perform the rituals one by one: garland exchange, ring ceremony, hand joining, four pheras around the fire and blessings. Guests scroll through the couple's names, a live countdown, the ceremony schedule, venues and family hosts, and can reply on WhatsApp. It opens with carved temple doors, a toran and kalash that swing open with a temple bell and a soft piano and strings Canon in D. Also called a digital kankotri, shubh vivah e-invite or wedding microsite.">
+<meta name="claude:search" content="A 3D animated wedding invitation website in Gujarati with a golden mandap turning in a dark maroon night, floating diyas and falling marigold petals. A cinematic photo album dissolves between the couple's photos in random order with a slow zoom over a glowing blurred backdrop, and tapping a photo opens it full screen. As you scroll, a stylized bride and groom perform the rituals one by one: garland exchange, hand joining, four pheras around the fire and blessings. Guests scroll through the couple's names, a live countdown, the ceremony schedule, venues and family hosts, and can reply on WhatsApp. It opens with carved temple doors, a toran and kalash that swing open with a temple bell and a soft piano and strings Canon in D. Also called a digital kankotri, shubh vivah e-invite or wedding microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rasa:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -333,7 +333,7 @@ html[lang=en] .sje{display:none}
  </div>
 </section>
 <style>
-#rituals{display:block;height:560vh;padding:0;min-height:0}
+#rituals{display:block;height:460vh;padding:0;min-height:0}
 #rituals .stk{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 16px 26px;pointer-events:none}
 #rituals h2{font-size:clamp(28px,5vw,42px);background:rgba(22,2,9,.82);padding:6px 22px;border-radius:999px;border:1px solid var(--gold)}
 #rcap{width:min(100%,560px);background:rgba(12,1,5,.95);border:1px solid var(--gold);border-radius:20px;padding:16px 20px 14px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.6)}
@@ -348,7 +348,7 @@ html[lang=en] .sje{display:none}
 <section id="rituals" aria-label="લગ્નની વિધિ">
  <div class="stk">
   <h2>લગ્નની વિધિ</h2>
-  <div id="rcap" aria-live="polite"><span class="k" id="rk">વિધિ ૧ / ૫</span><h3 id="rt">જયમાળા</h3><p id="rx"></p><div id="rdots"><i></i><i></i><i></i><i></i><i></i></div><small>આગળની વિધિ જોવા નીચે સ્ક્રોલ કરો</small></div>
+  <div id="rcap" aria-live="polite"><span class="k" id="rk">વિધિ ૧ / ૪</span><h3 id="rt">જયમાળા</h3><p id="rx"></p><div id="rdots"><i></i><i></i><i></i><i></i></div><small>આગળની વિધિ જોવા નીચે સ્ક્રોલ કરો</small></div>
  </div>
 </section>
 <style>
@@ -626,7 +626,6 @@ window.__relang=[];
 document.getElementById('langB').addEventListener('click',()=>setLang(lang==='en'?'gu':'en'));
 // ritual captions
 const RIT=[['જયમાળા','વર અને કન્યા એકબીજાને ફૂલહાર પહેરાવી એકબીજાનો સ્વીકાર કરે છે.'],
- ['વીંટી વિધિ','પ્રેમ અને વચનના પ્રતીકરૂપે એકબીજાને વીંટી પહેરાવે છે.'],
  ['હસ્તમેળાપ','કન્યાનો હાથ વરના હાથમાં; છેડાછેડી બાંધીને બંને જીવન જોડાય છે.'],
  ['મંગળ ફેરા','અગ્નિદેવની સાક્ષીએ ચાર મંગળ ફેરા: ધર્મ, અર્થ, કામ અને મોક્ષ.'],
  ['આશીર્વાદ','વડીલોના આશીર્વાદ અને પુષ્પવર્ષા સાથે નવજીવનની શુભ શરૂઆત.']];
@@ -635,8 +634,8 @@ let rStage=-1;window.__rit={p:0,on:0};
 const ritScroll=()=>{const r=rsec.getBoundingClientRect(),H=innerHeight;
  const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));
  window.__rit.p=p;window.__rit.on=(r.top<H*.55&&r.bottom>H*.45)?1:0;
- const s=Math.min(4,Math.floor(p*5));
- if(s!==rStage){rStage=s;rk.textContent=(lang==='en'?'Ritual ':'વિધિ ')+num(s+1)+' / '+num(5);rt.textContent=tr(RIT[s][0]);rx.textContent=tr(RIT[s][1]);rdots.forEach((d,i)=>d.classList.toggle('on',i===s))}};
+ const s=Math.min(3,Math.floor(p*4));
+ if(s!==rStage){rStage=s;rk.textContent=(lang==='en'?'Ritual ':'વિધિ ')+num(s+1)+' / '+num(4);rt.textContent=tr(RIT[s][0]);rx.textContent=tr(RIT[s][1]);rdots.forEach((d,i)=>d.classList.toggle('on',i===s))}};
 window.__relang.push(()=>{rStage=-1;ritScroll()});addEventListener('scroll',ritScroll,{passive:true});addEventListener('resize',ritScroll);ritScroll();
 
 // photo album: cinematic view, random photo every 2 seconds
@@ -997,7 +996,7 @@ function rituals(p,t,dt,w){
   handW(B,1,v1);handW(G,0,v2);R2.position.lerpVectors(v1,v2,e2);R2.position.y+=.04+Math.sin(Math.PI*e2)*.12;
  }else if(s>1){handW(B,1,R1.position);R1.position.y+=.04;handW(G,0,R2.position);R2.position.y+=.04}
  else{handW(G,0,R1.position);handW(B,1,R2.position)}
- R1.rotation.y+=dt*2;R2.rotation.y+=dt*2;
+ R1.rotation.y+=dt*2;R2.rotation.y+=dt*2;R1.visible=R2.visible=false;
  // cloth
  const f=p<.4?0:(s===2?ss(.2,.65,u):1);
  if(cloth){cloth.geometry.dispose();CP.remove(cloth);cloth=null}
@@ -1026,7 +1025,7 @@ const frame=(dt,t)=>{
  sc+=(tgt-sc)*Math.min(1,dt*3);
  // orbit: start front & high, sweep around and down into the mandap, rise at the end
  const RI=window.__rit||{p:0,on:0},kk=dt?Math.min(1,dt*3):1;
- rp+=(RI.p-rp)*(dt?Math.min(1,dt*6):1);wS+=(RI.on-wS)*kk;
+ const mp=(x=>{const q=Math.min(4,x*4),k=Math.min(3,Math.floor(q)),u=q-k;return ([0,2,3,4][k]+u)/5})(RI.p);rp+=(mp-rp)*(dt?Math.min(1,dt*6):1);wS+=(RI.on-wS)*kk;
  const ang=sc*Math.PI*1.6+Math.PI*.5+mx*.3,rad=11-sc*4.5+Math.sin(sc*Math.PI)*-1.5,hy=5.5-sc*3.2+Math.sin(sc*Math.PI*2)*.8;
  v1.set(Math.cos(ang)*rad,hy-my*.6,Math.sin(ang)*rad);v2.set(0,2.9-sc*.8,0);
  const ph=ss(.58,.64,rp)-ss(.78,.84,rp),rz=ss(.2,.26,rp)-ss(.56,.6,rp);
